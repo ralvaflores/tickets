@@ -21,6 +21,7 @@ class EnsureUserHasRole
         }
 
         $user = Auth::user();
+        //dd($user);
 
         // Si no tiene roles activos, denegar acceso
         if (!$user->roles()->exists()) {

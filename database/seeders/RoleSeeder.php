@@ -37,7 +37,9 @@ class RoleSeeder extends Seeder
                     'tickets.view_sales',
                     'promotions.create',
                     'promotions.manage',
-                    'reports.sales_own_events'
+                    'reports.sales_own_events',
+                    'translations.view',
+                    'translations.translate'
                 ]
             ],
             [
@@ -74,19 +76,27 @@ class RoleSeeder extends Seeder
                     'users.manage',
                     'roles.manage',
                     'technical.support',
-                    'platform.admin'
+                    'platform.admin',
+                    'translations.manage',
+                    'translations.create',
+                    'translations.update',
+                    'translations.delete',
+                    'translations.approve',
+                    'translations.view_all'
                 ]
             ],
             [
                 'name' => 'marketing',
-                'description' => 'Marketing/Publicista - Campañas y análisis de datos',
+                'description' => 'Marketing - Promociones y campañas publicitarias',
                 'permissions' => [
+                    'promotions.create',
+                    'promotions.manage',
                     'campaigns.create',
                     'campaigns.manage',
+                    'reports.marketing',
                     'analytics.view',
-                    'customers.segment',
-                    'promotions.create',
-                    'reports.marketing'
+                    'translations.view',
+                    'translations.translate'
                 ]
             ],
             [

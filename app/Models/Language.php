@@ -79,4 +79,9 @@ class Language extends Model
     {
         return static::where('is_active', true)->get();
     }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }

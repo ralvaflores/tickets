@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             LanguageSeeder::class,
             RoleSeeder::class,
             AdminUserSeeder::class,
+            TranslationSeeder::class,
         ]);
     }
 }

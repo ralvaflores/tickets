@@ -177,6 +177,36 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Check if user has any of the given permissions.
+     */
+    public function hasAnyPermission(array $permissions): bool
+    {
+        return collect($permissions)->some(function ($permission) {
+            return $this->hasPermission($permission);
+        });
+    }
+
+    /**
+     * Check if user has all of the given permissions.
+     */
+    public function hasAllPermissions(array $permissions): bool
+    {
+        return collect($permissions)->every(function ($permission) {
+            return $this->hasPermission($permission);
+        });
+    }
+
+    /**
+     * Get all permissions for this user from their roles.
+     */
+    public function getAllPermissions(): array
+    {
+        return $this->roles->flatMap(function ($role) {
+            return $role->permissions ?? [];
+        })->unique()->values()->toArray();
+    }
+
+    /**
      * Send the email verification notification.
      */
     public function sendEmailVerificationNotification()
